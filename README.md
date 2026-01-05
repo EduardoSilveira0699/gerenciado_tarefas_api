@@ -1,100 +1,121 @@
-# 🗂️ Gerenciador de Tarefas — Python + MySQL
+# 🗂️ Gerenciador de Tarefas — API REST + Interface Web
 
-Projeto de **Gerenciador de Tarefas em linha de comando**, desenvolvido com foco em **boas práticas**, **arquitetura limpa**, **validações**, **testes automatizados** e **organização profissional de código**.
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)
+![MySQL](https://img.shields.io/badge/MySQL-8.0+-orange.svg)
 
-Este projeto evolui por **níveis**, simulando o crescimento real de um sistema backend — desde um CRUD simples até uma aplicação bem estruturada e testável.
+Projeto de Gerenciador de Tarefas com API REST, desenvolvido com foco em arquitetura limpa, boas práticas de backend, separação de camadas, testes automatizados e uma interface web moderna integrada à API.
+
+Ideal para portfólio, estudo de FastAPI e projetos full stack (backend + frontend simples).
 
 ---
 
 ## 🎯 Objetivo do Projeto
 
-Permitir o **cadastro, listagem, atualização e exclusão de tarefas**, aplicando:
+Disponibilizar uma API REST para gerenciamento de tarefas, permitindo:
 
-* Separação de responsabilidades
-* Regras de negócio isoladas
-* Acesso a banco desacoplado
-* Testes unitários confiáveis
+- Criar tarefas
+- Listar tarefas
+- Atualizar status
+- Deletar tarefas
 
-Projeto ideal para **portfólio**, **estudo de backend** e **preparação para APIs REST**.
+Tudo isso com:
+
+- Regras de negócio isoladas
+- Banco desacoplado
+- API documentada (Swagger)
+- Interface web consumindo a API
 
 ---
 
 ## 🚀 Tecnologias Utilizadas
 
-* **Python 3.10+**
-* **MySQL**
-* **mysql-connector-python**
-* **python-dotenv**
-* **pytest** (testes automatizados)
-* **Arquitetura MVC + Service + Repository**
-* **Logs estruturados**
-* **Ambiente virtual (venv)**
+### Backend
+- Python 3.10+
+- FastAPI
+- Uvicorn
+- MySQL
+- mysql-connector-python
+- python-dotenv
+- pytest
+- Arquitetura em camadas (Model, Service, Repository)
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript (Fetch API)
 
 ---
 
 ## 📌 Funcionalidades
 
-✔ Criar nova tarefa
-✔ Listar tarefas cadastradas
-✔ Atualizar status da tarefa (`pendente` / `concluido`)
-✔ Deletar tarefa
-✔ Validações de entrada
-✔ Logs de operações e erros
-✔ Testes unitários sem dependência do banco
+✔ Criar tarefas via API  
+✔ Listar tarefas via API  
+✔ Atualizar status (pendente / concluído)  
+✔ Deletar tarefas  
+✔ Interface web integrada  
+✔ Validações de dados  
+✔ Logs de execução  
+✔ Testes unitários desacoplados do banco  
 
 ---
 
 ## 🧱 Arquitetura do Projeto
 
-O projeto segue uma separação clara de camadas:
+O projeto segue uma arquitetura organizada por responsabilidade:
 
-* **models/** → Entidades do domínio
-* **controllers/** → Interface entre usuário e sistema
-* **services/** → Regras de negócio
-* **repositories/** → Acesso ao banco de dados
-* **database/** → Conexão com MySQL
-* **utils/** → Validações e logs
-* **views/** → Interface de menu (CLI)
-* **tests/** → Testes automatizados
+- **api/** → Inicialização da API FastAPI e rotas
+- **models/** → Entidades do domínio
+- **services/** → Regras de negócio
+- **repositories/** → Acesso ao banco de dados
+- **database/** → Conexão com MySQL
+- **utils/** → Validações e logs
+- **frontend/** → Interface web (HTML, CSS, JS)
+- **tests/** → Testes automatizados
 
 ---
 
 ## 📂 Estrutura de Pastas
 
-```text
-Projeto_v1/
+```
+Projeto_v1-main/
 │
-├── controllers/
-│   └── tarefa_controller.py
+├── api/
+│   ├── main.py          # Inicialização da API FastAPI
+│   └── routes/          # Rotas da aplicação
 │
-├── services/
-│   └── tarefa_service.py
+├── database/
+│   └── conexao.py       # Conexão com MySQL
+│
+├── models/
+│   └── tarefa.py        # Entidade Tarefa
 │
 ├── repositories/
 │   └── tarefa_repository.py
 │
-├── models/
-│   └── tarefa.py
-│
-├── database/
-│   └── conexao.py
+├── services/
+│   └── tarefa_service.py
 │
 ├── utils/
 │   ├── validation.py
 │   └── logger.py
 │
-├── views/
-│   └── menu.py
+├── frontend/
+│   ├── index.html       # Interface web
+│   ├── style.css
+│   └── script.js
 │
 ├── tests/
-│   ├── test_tarefa_controller.py
 │   ├── test_tarefa_service.py
-│   └── test_validation.py
+│   ├── test_validation.py
+│   └── test_datas.py
 │
-├── .env               # CONFIGURAÇÕES PRIVADAS (NÃO subir no Git)
-├── .env.example       # Modelo do .env
+├── logs/
+│   └── app.log
+│
+├── .env
+├── .env.example
 ├── requirements.txt
-├── main.py
 └── README.md
 ```
 
@@ -109,19 +130,15 @@ python -m venv venv
 .\venv\Scripts\activate
 ```
 
----
-
 ### 2️⃣ Instalar dependências
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
 ### 3️⃣ Configurar variáveis de ambiente
 
-Crie um arquivo **.env** na raiz do projeto:
+Crie um arquivo `.env` na raiz do projeto:
 
 ```env
 DB_HOST=localhost
@@ -130,8 +147,8 @@ DB_PASS=sua_senha
 DB_NAME=tarefas_db
 ```
 
-⚠️ **Nunca envie o arquivo `.env` para o GitHub.**
-Use o `.env.example` como referência.
+> ⚠️ **Nunca envie o `.env` para o GitHub**  
+> Use `.env.example` como modelo.
 
 ---
 
@@ -156,79 +173,70 @@ CREATE TABLE tarefas (
 
 ---
 
-## ▶️ Executando o Programa
+## ▶️ Executando a Aplicação
 
 Com o ambiente virtual ativado:
 
 ```bash
-python main.py
+uvicorn api.main:app --reload
 ```
 
-Menu exibido:
+Acesse no navegador:
 
-```text
-==== GERENCIADOR DE TAREFAS ====
-1 - Criar tarefa
-2 - Listar tarefas
-3 - Atualizar status
-4 - Deletar tarefa
-0 - Sair
-```
+- **API:** http://localhost:8000
+- **Swagger (docs):** http://localhost:8000/docs
+- **Interface Web:** http://localhost:8000
 
 ---
 
 ## 🧪 Testes Automatizados
 
-O projeto possui **testes unitários completos**, cobrindo:
+O projeto possui testes unitários, cobrindo:
 
-* Validação de status
-* Regras do Service
-* Controllers
-* Fluxos válidos e inválidos
+- Validações
+- Regras de negócio
+- Services
+- Fluxos válidos e inválidos
 
-### Executar os testes
+### Executar os testes:
 
 ```bash
 pytest -v
 ```
 
-✔ **Resultado atual:** `9 passed`
-Todos os testes passam com sucesso.
-
 ---
 
-## 📈 Evolução por Níveis
+## 📈 Evolução do Projeto
 
-### 🔹 Nível 1
+### 🔹 Versão Inicial
+- Projeto em terminal (CLI)
+- CRUD simples
+- Banco direto
 
-* CRUD básico
-* MVC simples
-* Conexão direta com banco
+### 🔹 Versão Atual
+- API REST com FastAPI
+- Arquitetura em camadas
+- Frontend integrado
+- Testes automatizados
+- Logs estruturados
 
-### 🔹 Nível 2 (ATUAL)
-
-* Service Layer
-* Repository Pattern
-* Validações centralizadas
-* Testes unitários
-* Logs estruturados
-
-### 🔜 Próximo Nível
-
-* Exceptions customizadas
-* Paginação e filtros
-* API REST com FastAPI
-* CI/CD com GitHub Actions
+### 🔜 Próximos Passos
+- Paginação e filtros
+- Autenticação (JWT)
+- Docker
+- Deploy (Railway / Render)
+- CI/CD com GitHub Actions
 
 ---
 
 ## 👤 Autor
 
-**Eduardo S. da Silva**
+**Eduardo Silveira da Silva**  
 Estudante de Análise e Desenvolvimento de Sistemas
-Backend • Automação • SQL • Python
 
-Apaixonado por resolver problemas com código e evoluir continuamente.
+**Habilidades:** Python • FastAPI • SQL • Automação • Backend
+
+Projeto desenvolvido com foco em boas práticas e evolução profissional 🚀
 
 ---
 
@@ -236,4 +244,4 @@ Apaixonado por resolver problemas com código e evoluir continuamente.
 
 Este projeto é livre para estudos, melhorias e contribuições.
 
-Sinta-se à vontade para clonar, testar e evoluir 🚀
+Sinta-se à vontade para clonar, testar e evoluir 💻✨
