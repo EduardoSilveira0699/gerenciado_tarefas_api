@@ -6,8 +6,6 @@
 
 Projeto de Gerenciador de Tarefas com API REST, desenvolvido com foco em arquitetura limpa, boas práticas de backend, separação de camadas, testes automatizados e uma interface web moderna integrada à API.
 
-Ideal para portfólio, estudo de FastAPI e projetos full stack (backend + frontend simples).
-
 ---
 
 ## 🎯 Objetivo do Projeto
@@ -219,13 +217,6 @@ pytest -v
 - Frontend integrado
 - Testes automatizados
 - Logs estruturados
-
-### 🔜 Próximos Passos
-- Paginação e filtros
-- Autenticação (JWT)
-- Docker
-- Deploy (Railway / Render)
-- CI/CD com GitHub Actions
 
 ---
 
